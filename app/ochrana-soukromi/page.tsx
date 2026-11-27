@@ -55,6 +55,12 @@ export default function PrivacyPage() {
           webu se ale zatím nezobrazuje žádná konkrétní reklamní jednotka. Bez souhlasu se tento skript
           nenačítá. Jakmile přibudou skutečné reklamní jednotky, tento text aktualizujeme.
         </p>
+        <p>
+          Kromě toho web zobrazuje affiliate bannery partnerů (např. přes síť Dognet). Jde o obyčejný
+          obrázek s odkazem – web kvůli nim nenačítá žádný skript a nenastavuje cookies. Teprve po
+          kliknutí vás odkaz přesměruje přes server affiliate sítě k inzerentovi, který může nastavit
+          vlastní cookies. Pokud nakoupíte přes takový odkaz, můžeme získat provizi.
+        </p>
 
         <h2 className="text-xl font-semibold text-white">Vaše práva</h2>
         <p>

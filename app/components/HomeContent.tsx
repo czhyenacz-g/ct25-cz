@@ -1,6 +1,7 @@
 import Link from "next/link";
 import AdSlot from "./ads/AdSlot";
 import AffiliateBanner from "./ads/AffiliateBanner";
+import RonsoftBanner from "./ads/RonsoftBanner";
 import CaseCard from "./CaseCard";
 import ScrollToCase from "./ScrollToCase";
 import PostersBanner from "./posters/PostersBanner";
@@ -8,6 +9,7 @@ import { documentedCases } from "../lib/cases";
 import { CT25_PAGE_NAME, RELATED_SITE_NAME, RELATED_SITE_URL } from "../config/site";
 import { HOMEPAGE_BANNER_IMAGE_FILENAME } from "../config/posters";
 import { ALPHEGA_BANNER } from "../config/ads";
+import { isRonsoftCampaignActive } from "../config/ronsoft-campaign";
 import { getPosterByName } from "../lib/posters";
 
 const spottingTips = [
@@ -106,7 +108,14 @@ export default async function HomeContent({ highlightSlug }: { highlightSlug?: s
 
       <PostersBanner image={bannerImage} />
 
-      <AffiliateBanner {...ALPHEGA_BANNER} />
+      {/* Slot pod úvodním blokem: po dobu kampaně Ronsoft místo Alphegy (jediná reklama v tomto místě). */}
+      {isRonsoftCampaignActive() ? (
+        <div className="mx-auto max-w-5xl px-4 py-6">
+          <RonsoftBanner />
+        </div>
+      ) : (
+        <AffiliateBanner {...ALPHEGA_BANNER} />
+      )}
 
       <section id="pripady" className="mx-auto max-w-5xl px-4 py-10">
         <h2 className="text-2xl font-bold text-white">Doložené případy manipulace</h2>
